@@ -1193,13 +1193,13 @@
     <canvas class="ascii-bg" aria-hidden="true"></canvas>
     <div class="chrome-min">
       <div class="l">SecondLine · Your exit, settled in seconds</div>
-      <div class="r">2026.11.29 · 01 / 11</div>
+      <div class="r">2026.11.29 · 01 / 07</div>
     </div>
     <div style="flex:1;padding:0;display:grid;grid-template-rows:auto 1fr auto;gap:2.6vh">
       <div aria-hidden="true"></div><!-- 占位：保持 auto / 1fr / auto 三行网格，标题仍居中 -->
       <h1 data-anim="title" style="align-self:center;font-family:var(--sans),var(--sans-zh);font-weight:200;font-size:min(11.6vw,19vh);line-height:.98;letter-spacing:-.025em;color:#fff">秒排<br/><span style="font-style:italic;font-weight:300">SecondLine</span></h1>
       <div data-anim="bottom" style="display:grid;grid-template-rows:auto auto;gap:1.6vh;border-top:1px solid rgba(255,255,255,.22);padding-top:2vh">
-        <div data-anim="lead" class="lead" style="max-width:52ch;color:rgba(255,255,255,.86)">秒排（秒级排队提款）让 DeFi 金库无需自建低延迟自动化基础设施，即可获得秒级流动性捕获和自动兑付能力。</div>
+        <div data-anim="lead" class="lead" style="max-width:52ch;color:rgba(255,255,255,.86)">以前，金库想秒级抢回借贷池里的流动性，得自己养一套监听机器人。秒排把这件事交给 Reactive：还款一到，排队的人约 1 秒拿到钱。</div>
         <div style="display:flex;justify-content:space-between;align-items:end">
           <div class="t-meta" style="color:rgba(255,255,255,.6)">SecondLine · Base Sepolia ⇄ Lasna</div>
           <div></div>
@@ -1209,84 +1209,59 @@
   </div>
 </section>
 
-<!-- 02 · 产品模型（用户提供的角色关系图） -->
-<section class="slide" data-layout="S08" data-slide-id="product">
-  <div class="canvas-card" style="background:#fff">
-    <div class="chrome-min">
-      <div class="l">SecondLine · 排队提款，秒级到账</div>
-      <div class="r">02 / 11</div>
-    </div>
-    <div style="flex:1;padding:0 0 4.4vh;display:grid;grid-template-columns:22vw 1fr;gap:3vw;min-height:0">
-      <div data-anim="line" style="display:flex;flex-direction:column;gap:2vh;min-height:0">
-        <div class="t-meta">02 · Product Model</div>
-        <h2 style="font-family:var(--sans),var(--sans-zh);font-weight:200;font-size:min(4vw,7.2vh);line-height:1.1;letter-spacing:-.025em">六个角色，<br/>抢同一笔钱</h2>
-        <div style="margin-top:auto;border-top:2px solid var(--ink);padding-top:1.8vh;display:flex;flex-direction:column;gap:1.2vh">
-          <div class="t-cat" style="color:var(--text-primary)">核心矛盾</div>
-          <p style="font-family:var(--sans),var(--sans-zh);font-size:max(17px,1.15vw);line-height:1.6;font-weight:400;color:var(--text-secondary)">还款打进的是池子，金库收不到通知；池里的钱先到先得，对手也在抢。</p>
-          <p style="font-family:var(--sans),var(--sans-zh);font-size:max(17px,1.15vw);line-height:1.6;font-weight:400;color:var(--accent)">所以需要 Reactive 替金库盯着池子，而且要比对手快。</p>
-        </div>
-      </div>
-      <div data-anim="img" style="min-height:0;display:flex;align-items:center;justify-content:center">
-        <img src="images/03-model.png" data-image-slot="s08-model-3x2" alt="秒排产品模型：存款人、金库、FIFO 队列、共享借贷池、借款人、Reactive 与对手机器人的关系" style="max-width:100%;max-height:100%;object-fit:contain;display:block">
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 03 · 为什么必须用 Reactive · S13 Three Forces -->
-<section class="slide" data-layout="S13" data-animate="three-forces" data-slide-id="why-reactive">
+<!-- 02 · 痛点：自建监听服务 vs 交给 Reactive · S08 Duo Compare -->
+<section class="slide" data-layout="S08" data-animate="duo-mirror" data-slide-id="pain">
   <div class="canvas-card">
     <div class="chrome-min">
-      <div class="l">SecondLine · 排队提款，秒级到账</div>
-      <div class="r">03 / 11</div>
+      <div class="l">SecondLine · 痛点</div>
+      <div class="r">02 / 07</div>
     </div>
-    <div style="flex:1;padding:0;display:grid;grid-template-rows:auto 1fr;gap:2.4vh;min-height:0">
-      <div data-anim="line" class="t-meta">03 · Why Reactive</div>
-      <div data-anim="up" style="display:grid;grid-template-columns:5fr 11fr;gap:16px;min-height:0;padding-bottom:4vh">
-        <div class="card-ink" style="padding:4vh 2.4vw;display:flex;flex-direction:column;justify-content:space-between;min-height:0">
-          <div class="t-cat">三个原因</div>
-          <h2 style="font-family:var(--sans),var(--sans-zh);font-weight:200;font-size:min(4.6vw,8.2vh);line-height:1.08;letter-spacing:-.025em;color:#fff">为什么<br/>必须用<br/>Reactive</h2>
-          <span class="dot-mat lg" style="display:block;width:100%;height:9vh;color:#fff"></span>
+    <div style="flex:1;padding:0;display:grid;grid-template-rows:auto 1fr auto;gap:2vh;min-height:0">
+      <div data-anim="line" style="display:flex;flex-direction:column;gap:1.4vh">
+        <div class="t-meta">02 · Pain · 流动性一回来就得抢</div>
+        <h2 style="font-family:var(--sans),var(--sans-zh);font-weight:200;line-height:1.06;letter-spacing:-.025em;font-size:min(4.6vw,8.2vh)">以前得自己搭监听服务，<br/>现在交给 <span style="color:var(--accent)">Reactive</span></h2>
+      </div>
+      <div class="duo-compare" style="margin-top:0;align-self:center;align-items:start">
+        <div class="col">
+          <div class="col-tag"><span class="num">A</span>以前</div>
+          <div class="col-ttl">自建监听服务</div>
+          <p class="col-desc">还款打进的是借贷池，金库收不到通知。想秒级抢回流动性，只能自己跑一套机器人。</p>
+          <ul class="col-list">
+            <li>服务器、进程守护、告警，全天候运维</li>
+            <li>WebSocket 订阅、断线重连、补漏事件</li>
+            <li>热钱包私钥放在服务器上</li>
+            <li>机器一挂，排队的钱就卡住</li>
+          </ul>
         </div>
-        <div style="display:grid;grid-template-rows:repeat(3,1fr);gap:16px;min-height:0">
-          <div class="card-fill" style="display:grid;grid-template-columns:8vw 1fr;gap:2vw;align-items:center;padding:2.4vh 2.4vw">
-            <div style="font-family:var(--sans);font-weight:200;font-size:min(6.4vw,11.4vh);line-height:.9;letter-spacing:-.04em;color:var(--accent)">01</div>
-            <div>
-              <h3 style="font-family:var(--sans),var(--sans-zh);font-weight:400;font-size:max(22px,1.9vw);line-height:1.2;letter-spacing:-.015em;margin-bottom:1vh">金库的代码不会执行</h3>
-              <p style="font-family:var(--sans),var(--sans-zh);font-size:max(17px,1.12vw);line-height:1.55;color:var(--text-secondary);font-weight:400">还款打进的是别人的池子。金库收不到任何调用，没法在同一笔交易里结算。</p>
-            </div>
-          </div>
-          <div class="card-fill" style="display:grid;grid-template-columns:8vw 1fr;gap:2vw;align-items:center;padding:2.4vh 2.4vw">
-            <div style="font-family:var(--sans);font-weight:200;font-size:min(6.4vw,11.4vh);line-height:.9;letter-spacing:-.04em;color:var(--accent)">02</div>
-            <div>
-              <h3 style="font-family:var(--sans),var(--sans-zh);font-weight:400;font-size:max(22px,1.9vw);line-height:1.2;letter-spacing:-.015em;margin-bottom:1vh">流动性先到先得</h3>
-              <p style="font-family:var(--sans),var(--sans-zh);font-size:max(17px,1.12vw);line-height:1.55;color:var(--text-secondary);font-weight:400">其他存款人也在抢。必须有一个角色能看见链上事件，并立刻发起交易。</p>
-            </div>
-          </div>
-          <div class="card-fill" style="display:grid;grid-template-columns:8vw 1fr;gap:2vw;align-items:center;padding:2.4vh 2.4vw">
-            <div style="font-family:var(--sans);font-weight:200;font-size:min(6.4vw,11.4vh);line-height:.9;letter-spacing:-.04em;color:var(--accent)">03</div>
-            <div>
-              <h3 style="font-family:var(--sans),var(--sans-zh);font-weight:400;font-size:max(22px,1.9vw);line-height:1.2;letter-spacing:-.015em;margin-bottom:1vh">不用服务器，也不用私钥</h3>
-              <p style="font-family:var(--sans),var(--sans-zh);font-size:max(17px,1.12vw);line-height:1.55;color:var(--text-secondary);font-weight:400">订阅和回调都由合约完成。没有常驻进程、热钱包和定时任务要维护。</p>
-            </div>
-          </div>
+        <span class="vrule"></span>
+        <div class="col accent">
+          <div class="col-tag"><span class="num">B</span>现在</div>
+          <div class="col-ttl">交给 Reactive</div>
+          <p class="col-desc">订阅、判断、回调都由链上合约完成，金库只负责执行兑付。</p>
+          <ul class="col-list">
+            <li>不用服务器，不用私钥，也不用定时任务</li>
+            <li>还款事件一出现，约 1 秒回调兑付</li>
+            <li>逻辑开源，每次 react 都能在 Reactscan 查到</li>
+            <li>Reactive 停了，任何人都能手动结算</li>
+          </ul>
         </div>
       </div>
+      <div class="t-meta" style="padding-bottom:4.4vh;text-transform:none;letter-spacing:.04em">背景：金库把钱存进共享借贷池生息。池里的钱先到先得，晚几秒就被别的存款人取走，排队的人只能等下一次还款。</div>
     </div>
   </div>
 </section>
 
-<!-- 04 · 端到端流程 · S17 System Diagram -->
+<!-- 03 · 亮点一：还款自动触发兑付 · S17 System Diagram -->
 <section class="slide dark" data-layout="S17" data-animate="system-diagram" data-slide-id="pipeline">
   <div class="canvas-card">
     <div class="chrome-min">
       <div class="l">SecondLine · 排队提款，秒级到账</div>
-      <div class="r">04 / 11</div>
+      <div class="r">03 / 07</div>
     </div>
     <div style="flex:1;padding:0;display:grid;grid-template-rows:auto 1fr;gap:3vh;min-height:0">
       <div data-anim="line" style="display:flex;flex-direction:column;gap:1.4vh">
-        <div class="t-meta">04 · End-to-End Flow · 三笔交易，两条链</div>
-        <h2 style="font-family:var(--sans),var(--sans-zh);font-weight:200;font-size:min(5.2vw,9.2vh);line-height:1.04;letter-spacing:-.025em">还款到兑付，三步走完</h2>
+        <div class="t-meta">03 · 亮点一 · 三笔交易，两条链</div>
+        <h2 style="font-family:var(--sans),var(--sans-zh);font-weight:200;font-size:min(5.2vw,9.2vh);line-height:1.04;letter-spacing:-.025em">还款一到，自动兑付</h2>
       </div>
       <div data-anim="up" style="display:grid;grid-template-rows:1fr auto auto;gap:3vh;min-height:0">
         <div style="display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:1.4vw;align-items:center">
@@ -1338,7 +1313,7 @@
           </div>
           <div style="border-top:1px solid var(--accent-bright);padding-top:1.8vh;display:flex;flex-direction:column;gap:1vh">
             <div class="t-cat" style="color:var(--accent-bright)">② Lasna · 决策</div>
-            <p class="t-body-sm" style="font-size:max(17px,1.12vw);line-height:1.55">Reactive 的 react() 收到事件，算出这次能兑付多少，够门槛就发回调。</p>
+            <p class="t-body-sm" style="font-size:max(17px,1.12vw);line-height:1.55">react() 算出这次能抢回多少。没人排队或钱不够就跳过，不花回调费；够门槛才发回调。</p>
           </div>
           <div style="border-top:1px solid rgba(255,255,255,.3);padding-top:1.8vh;display:flex;flex-direction:column;gap:1vh">
             <div class="t-cat">③ Base · 兑付</div>
@@ -1350,131 +1325,222 @@
   </div>
 </section>
 
-<!-- 05 · Reactive 用法 · S19 Four Cards -->
-<section class="slide" data-layout="S19" data-animate="four-cards" data-slide-id="reactive-usage">
+<!-- 04 · 亮点二：Reactive 停了也能手动结算 · S13 Three Forces -->
+<section class="slide grey" data-layout="S13" data-animate="three-forces" data-slide-id="fallback">
   <div class="canvas-card">
     <div class="chrome-min">
-      <div class="l">SecondLine · 排队提款，秒级到账</div>
-      <div class="r">05 / 11</div>
+      <div class="l">SecondLine · 亮点二</div>
+      <div class="r">04 / 07</div>
     </div>
-    <div style="flex:1;padding:0;display:grid;grid-template-rows:auto 1fr;gap:12vh;min-height:0">
-      <div data-anim="line" style="display:flex;flex-direction:column;gap:2vh">
-        <div style="width:80px;height:2px;background:var(--accent)"></div>
-        <div style="font-family:var(--sans),var(--sans-zh);font-weight:200;font-size:min(5.2vw,9.2vh);line-height:1.04;letter-spacing:-.025em">Reactive 在这里做四件事</div>
-      </div>
-      <div data-anim="up" style="display:grid;grid-template-columns:repeat(4,1fr);gap:2vw;align-items:start">
-        <div style="border-top:1px solid var(--ink);padding-top:2vh;display:flex;flex-direction:column;gap:1.6vh">
-          <div class="t-meta">— 01 / Subscribe</div>
-          <h3 style="font-family:var(--sans),var(--sans-zh);font-weight:300;font-size:max(26px,2.7vw);line-height:1.15;letter-spacing:-.02em">事件订阅</h3>
-          <p style="font-family:var(--sans),var(--sans-zh);font-size:max(18px,1.3vw);line-height:1.65;color:var(--text-secondary);font-weight:400">订阅 Base 上池子的还款事件和金库的队列快照。事件驱动，不靠轮询。</p>
+    <div style="flex:1;padding:0;display:grid;grid-template-rows:auto 1fr;gap:2.4vh;min-height:0">
+      <div data-anim="line" class="t-meta">04 · 亮点二 · Reactive 是快通道，不是单点</div>
+      <div data-anim="up" style="display:grid;grid-template-columns:5fr 11fr;gap:16px;min-height:0;padding-bottom:4vh">
+        <div class="card-ink" style="padding:4vh 2.4vw;display:flex;flex-direction:column;justify-content:space-between;min-height:0">
+          <div class="t-cat">亮点二</div>
+          <h2 style="font-family:var(--sans),var(--sans-zh);font-weight:200;line-height:1.06;letter-spacing:-.025em;font-size:min(4.2vw,7.6vh);color:#fff">Reactive<br/>停了，<br/>也能<br/>手动结算</h2>
+          <div style="font-family:var(--mono);font-size:max(14px,.9vw);font-weight:500;color:rgba(255,255,255,.72)">settleQueue(maxCount)<br/>// 不设权限</div>
         </div>
-        <div style="border-top:1px solid var(--ink);padding-top:2vh;display:flex;flex-direction:column;gap:1.6vh">
-          <div class="t-meta">— 02 / React</div>
-          <h3 style="font-family:var(--sans),var(--sans-zh);font-weight:300;font-size:max(26px,2.7vw);line-height:1.15;letter-spacing:-.02em">按需回调</h3>
-          <p style="font-family:var(--sans),var(--sans-zh);font-size:max(18px,1.3vw);line-height:1.65;color:var(--text-secondary);font-weight:400">先在 Lasna 上算能不能兑付。没人排队或现金不够就跳过，不花回调费。</p>
-        </div>
-        <div style="border-top:1px solid var(--ink);padding-top:2vh;display:flex;flex-direction:column;gap:1.6vh">
-          <div class="t-meta">— 03 / Budget</div>
-          <h3 style="font-family:var(--sans),var(--sans-zh);font-weight:300;font-size:max(26px,2.7vw);line-height:1.15;letter-spacing:-.02em">预算与熔断</h3>
-          <p style="font-family:var(--sans),var(--sans-zh);font-size:max(18px,1.3vw);line-height:1.65;color:var(--text-secondary);font-weight:400">回调次数有上限，用完自动退订。短时间触发过多会熔断，费用不会失控。</p>
-        </div>
-        <div style="border-top:2px solid var(--accent);padding-top:2vh;display:flex;flex-direction:column;gap:1.6vh">
-          <div class="t-meta" style="color:var(--accent)">— 04 / Fallback</div>
-          <h3 style="font-family:var(--sans),var(--sans-zh);font-weight:300;font-size:max(26px,2.7vw);line-height:1.15;letter-spacing:-.02em;color:var(--accent)">谁都能兜底</h3>
-          <p style="font-family:var(--sans),var(--sans-zh);font-size:max(18px,1.3vw);line-height:1.65;color:var(--text-secondary);font-weight:400">结算函数不设权限。Reactive 是快通道，它停了，任何人都能手动结算，资金不会卡住。</p>
+        <div style="display:grid;grid-template-rows:repeat(3,1fr);gap:16px;min-height:0">
+          <div class="card-fill" style="display:grid;grid-template-columns:7vw 1fr;gap:2vw;align-items:center;padding:2.2vh 2.4vw">
+            <div style="font-family:var(--sans);font-weight:200;font-size:min(5.6vw,10vh);line-height:.9;letter-spacing:-.04em;color:var(--accent)">01</div>
+            <div>
+              <h3 style="font-family:var(--sans),var(--sans-zh);font-weight:400;font-size:max(22px,1.8vw);line-height:1.2;letter-spacing:-.015em;margin-bottom:1vh;color:var(--text-primary)">结算函数谁都能调</h3>
+              <p style="font-family:var(--sans),var(--sans-zh);font-weight:400;font-size:max(17px,1.1vw);line-height:1.55;color:var(--text-secondary)">Reactive 回调和普通钱包走的是同一个 settleQueue。预算用完、熔断、欠费或宕机，队列都不会卡死。</p>
+            </div>
+          </div>
+          <div class="card-fill" style="display:grid;grid-template-columns:7vw 1fr;gap:2vw;align-items:center;padding:2.2vh 2.4vw">
+            <div style="font-family:var(--sans);font-weight:200;font-size:min(5.6vw,10vh);line-height:.9;letter-spacing:-.04em;color:var(--accent)">02</div>
+            <div>
+              <h3 style="font-family:var(--sans),var(--sans-zh);font-weight:400;font-size:max(22px,1.8vw);line-height:1.2;letter-spacing:-.015em;margin-bottom:1vh;color:var(--text-primary)">谁来调，结果都一样</h3>
+              <p style="font-family:var(--sans),var(--sans-zh);font-weight:400;font-size:max(17px,1.1vw);line-height:1.55;color:var(--text-secondary)">只取回队列缺口，那本来就是欠排队用户的钱；按 FIFO 和锁定价格兑付；没活干就直接返回，不 revert。没法被拿来乱挪资金。</p>
+            </div>
+          </div>
+          <div class="card-fill" style="display:grid;grid-template-columns:7vw 1fr;gap:2vw;align-items:center;padding:2.2vh 2.4vw">
+            <div style="font-family:var(--sans);font-weight:200;font-size:min(5.6vw,10vh);line-height:.9;letter-spacing:-.04em;color:var(--accent)">03</div>
+            <div>
+              <h3 style="font-family:var(--sans),var(--sans-zh);font-weight:400;font-size:max(22px,1.8vw);line-height:1.2;letter-spacing:-.015em;margin-bottom:1vh;color:var(--accent)">兜底路径在链上跑过</h3>
+              <p style="font-family:var(--sans),var(--sans-zh);font-weight:400;font-size:max(17px,1.1vw);line-height:1.55;color:var(--text-secondary)">轮询对照组走的就是这条路：Reactive 暂停时，普通钱包调 settleQueue，30 轮里 17 轮从池子抢回并兑付。</p>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 06 · 数据一：延迟 · S21 Tech Spec -->
-<section class="slide dark" data-layout="S21" data-animate="tech-spec" data-slide-id="latency">
+<!-- 05 · 实测数据：延迟 + 抢流动性 · S07 H-Bar Chart -->
+<section class="slide" data-layout="S07" data-animate="bar-grow" data-slide-id="data">
   <div class="canvas-card">
     <div class="chrome-min">
-      <div class="l">SecondLine · 实测数据 01</div>
-      <div class="r">06 / 11</div>
-    </div>
-    <div style="flex:1;padding:0;display:grid;grid-template-rows:auto auto 1fr;gap:3.6vh;min-height:0">
-      <div data-anim="line" class="t-meta">06 · Latency · Base Sepolia ⇄ Lasna · 2026-11-28</div>
-      <div data-anim="up" style="display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;gap:2.4vw;align-items:start">
-        <div style="display:flex;flex-direction:column;gap:1.6vh">
-          <div style="font-family:var(--sans),var(--sans-zh);font-weight:200;font-size:min(4.6vw,8.2vh);line-height:1.06;letter-spacing:-.025em">还款到兑付<br/>端到端延迟</div>
-          <div class="t-body-sm" style="max-width:26ch">按 Base 区块差计量：同一条链，每块 0.2 秒。</div>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:1vh">
-          <div style="height:1px;background:rgba(255,255,255,.5)"></div>
-          <div class="t-meta">中位数</div>
-          <div class="kpi-num" style="font-family:var(--sans);font-weight:200;font-size:min(4.6vw,8.2vh);line-height:1;letter-spacing:-.04em">5<span style="font-size:.4em;font-weight:300;opacity:.6;margin-left:.2em">块</span></div>
-          <div class="t-body-sm">最快 3 块，最慢 8 块</div>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:1vh">
-          <div style="height:1px;background:rgba(255,255,255,.5)"></div>
-          <div class="t-meta">P95</div>
-          <div class="kpi-num" style="font-family:var(--sans);font-weight:200;font-size:min(4.6vw,8.2vh);line-height:1;letter-spacing:-.04em">1.6<span style="font-size:.4em;font-weight:300;opacity:.6;margin-left:.2em">秒</span></div>
-          <div class="t-body-sm">30 轮里最慢的一轮也是 1.6 秒</div>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:1vh">
-          <div style="height:1px;background:var(--accent-bright)"></div>
-          <div class="t-meta" style="color:var(--accent-bright)">成功率</div>
-          <div class="kpi-num" style="font-family:var(--sans);font-weight:200;font-size:min(4.6vw,8.2vh);line-height:1;letter-spacing:-.04em;color:var(--accent-bright)">30<span style="font-size:.4em;font-weight:300;opacity:.6;margin-left:.2em">/ 30</span></div>
-          <div class="t-body-sm">每轮都完成三段链路，0 超时</div>
-        </div>
-      </div>
-      <div data-anim="hero" style="display:grid;grid-template-columns:auto 1fr 1.5fr;gap:3vw;align-items:end;border-top:1px solid rgba(255,255,255,.2);padding-top:3vh;padding-bottom:4.4vh;min-height:0">
-        <div class="bottom-hero" style="font-family:var(--sans);font-weight:200;font-size:min(13vw,22vh);line-height:.82;letter-spacing:-.05em;color:var(--accent-bright)">1.0<span style="font-size:.32em;font-weight:300;margin-left:.1em">s</span></div>
-        <div style="display:flex;flex-direction:column;gap:1.2vh;padding-bottom:1vh">
-          <div style="height:1px;background:var(--ink)"></div>
-          <div class="t-cat">中位数 · n = 30</div>
-          <div class="t-body-sm" style="max-width:24ch">Base 还款 → Lasna react → Base 回调，三笔交易全部上链</div>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:1.2vh;height:100%;min-height:16vh">
-          <div data-anim="bars" style="flex:1;display:flex;align-items:flex-end;gap:4px;min-height:0"><div class="vbar" style="flex:1;height:100.0%;background:rgba(255,255,255,.55)"></div><div class="vbar" style="flex:1;height:87.5%;background:rgba(255,255,255,.55)"></div><div class="vbar" style="flex:1;height:62.5%;background:var(--accent-bright)"></div><div class="vbar" style="flex:1;height:62.5%;background:var(--accent-bright)"></div><div class="vbar" style="flex:1;height:50.0%;background:var(--accent-bright)"></div><div class="vbar" style="flex:1;height:62.5%;background:var(--accent-bright)"></div><div class="vbar" style="flex:1;height:87.5%;background:rgba(255,255,255,.55)"></div><div class="vbar" style="flex:1;height:62.5%;background:var(--accent-bright)"></div><div class="vbar" style="flex:1;height:62.5%;background:var(--accent-bright)"></div><div class="vbar" style="flex:1;height:37.5%;background:var(--accent-bright)"></div><div class="vbar" style="flex:1;height:50.0%;background:var(--accent-bright)"></div><div class="vbar" style="flex:1;height:87.5%;background:rgba(255,255,255,.55)"></div><div class="vbar" style="flex:1;height:100.0%;background:rgba(255,255,255,.55)"></div><div class="vbar" style="flex:1;height:37.5%;background:var(--accent-bright)"></div><div class="vbar" style="flex:1;height:50.0%;background:var(--accent-bright)"></div><div class="vbar" style="flex:1;height:37.5%;background:var(--accent-bright)"></div><div class="vbar" style="flex:1;height:62.5%;background:var(--accent-bright)"></div><div class="vbar" style="flex:1;height:75.0%;background:rgba(255,255,255,.55)"></div><div class="vbar" style="flex:1;height:50.0%;background:var(--accent-bright)"></div><div class="vbar" style="flex:1;height:37.5%;background:var(--accent-bright)"></div><div class="vbar" style="flex:1;height:100.0%;background:rgba(255,255,255,.55)"></div><div class="vbar" style="flex:1;height:62.5%;background:var(--accent-bright)"></div><div class="vbar" style="flex:1;height:75.0%;background:rgba(255,255,255,.55)"></div><div class="vbar" style="flex:1;height:87.5%;background:rgba(255,255,255,.55)"></div><div class="vbar" style="flex:1;height:87.5%;background:rgba(255,255,255,.55)"></div><div class="vbar" style="flex:1;height:62.5%;background:var(--accent-bright)"></div><div class="vbar" style="flex:1;height:37.5%;background:var(--accent-bright)"></div><div class="vbar" style="flex:1;height:62.5%;background:var(--accent-bright)"></div><div class="vbar" style="flex:1;height:100.0%;background:rgba(255,255,255,.55)"></div><div class="vbar" style="flex:1;height:75.0%;background:rgba(255,255,255,.55)"></div></div>
-          <div class="t-meta" style="display:flex;justify-content:space-between"><span>每根柱 = 一轮实测的区块差</span><span>蓝色 ≤ 5 块</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 07 · 数据二：抢流动性 · S07 H-Bar Chart -->
-<section class="slide" data-layout="S07" data-animate="bar-grow" data-slide-id="race">
-  <div class="canvas-card">
-    <div class="chrome-min">
-      <div class="l">SecondLine · 实测数据 02</div>
-      <div class="r">07 / 11</div>
+      <div class="l">SecondLine · 实测数据</div>
+      <div class="r">05 / 07</div>
     </div>
     <div style="flex:1;padding:0;display:grid;grid-template-rows:auto 1fr auto;gap:3vh;min-height:0">
       <div data-anim="line" style="display:flex;flex-direction:column;gap:1.4vh">
-        <div class="t-meta">07 · 抢流动性实验 · 每格 10 轮</div>
-        <h2 style="font-family:var(--sans),var(--sans-zh);font-weight:200;font-size:min(5.2vw,9.2vh);line-height:1.04;letter-spacing:-.025em">对手越快，差距越大</h2>
-        <div class="t-body" style="color:var(--text-secondary);max-width:64ch">每轮还款 100 USDC 后，对手等 T 秒去取。抢到率 = 金库取回的金额 ÷ 100。</div>
+        <div class="t-meta">05 · Data · Base Sepolia ⇄ Lasna · 2026-11-28</div>
+        <h2 style="font-family:var(--sans),var(--sans-zh);font-weight:200;line-height:1.06;letter-spacing:-.025em;font-size:min(4.6vw,8.2vh)">约 1 秒到账，对手 3 秒后来已经晚了</h2>
       </div>
-      <div class="h-bar-chart" style="grid-template-columns:14em minmax(0,1fr) 6em;gap:1.4vh 1.6vw;align-content:center;margin-top:0">
-        <div class="t-cat" style="grid-column:1/-1;color:var(--text-primary)">对手 3 秒后动手</div>
+      <div style="display:grid;grid-template-columns:5fr 7fr;gap:4vw;align-items:center;min-height:0">
+        <div style="display:flex;flex-direction:column;gap:2vh;border-top:2px solid var(--ink);padding-top:2vh">
+          <div class="t-cat" style="color:var(--text-primary)">端到端延迟 · 中位数 · n = 30</div>
+          <div style="font-family:var(--sans);font-weight:200;font-size:min(10vw,18vh);line-height:.85;letter-spacing:-.05em;color:var(--accent)">1.0<span style="font-size:.32em;font-weight:300;margin-left:.1em">s</span></div>
+          <div class="t-body-sm" style="color:var(--text-secondary)">Base 还款 → Lasna react → Base 回调，三笔交易全部上链</div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.6vw;border-top:1px solid var(--border-subtle);padding-top:1.8vh">
+            <div style="display:flex;flex-direction:column;gap:.6vh">
+              <div class="t-meta">P95</div>
+              <div style="font-family:var(--sans);font-weight:200;font-size:min(3vw,5.4vh);line-height:1;letter-spacing:-.03em">1.6<span style="font-size:.45em;font-weight:300;opacity:.6;margin-left:.15em">秒</span></div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:.6vh">
+              <div class="t-meta">中位数</div>
+              <div style="font-family:var(--sans);font-weight:200;font-size:min(3vw,5.4vh);line-height:1;letter-spacing:-.03em">5<span style="font-size:.45em;font-weight:300;opacity:.6;margin-left:.15em">块</span></div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:.6vh">
+              <div class="t-meta">成功</div>
+              <div style="font-family:var(--sans);font-weight:200;font-size:min(3vw,5.4vh);line-height:1;letter-spacing:-.03em">30<span style="font-size:.45em;font-weight:300;opacity:.6;margin-left:.15em">/ 30</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="h-bar-chart" style="grid-template-columns:12em minmax(0,1fr) 5em;gap:1.4vh 1.4vw;align-content:center;margin-top:0">
+          <div class="t-cat" style="grid-column:1/-1;color:var(--accent)">抢流动性实验 · 抢到率</div>
+          <div class="t-cat" style="grid-column:1/-1;color:var(--text-primary)">对手 3 秒后动手</div>
         <div class="row-lbl">Reactive Omni · 实测</div><div class="row-track"><div class="row-fill accent" style="width:100%"></div></div><div class="row-val" style="color:var(--accent)">100<span class="unit">%</span></div>
         <div class="row-lbl">轮询 15 秒 · 实测</div><div class="row-track"><div class="row-fill" style="width:0%"></div></div><div class="row-val">0<span class="unit">%</span></div>
         <div class="row-lbl">旧版 7 秒出块 · 推算</div><div class="row-track"><div class="row-fill grey" style="width:0%"></div></div><div class="row-val">0<span class="unit">%</span></div>
-        <div class="t-cat" style="grid-column:1/-1;color:var(--text-primary);margin-top:1.6vh">对手 10 秒后动手</div>
+        <div class="t-cat" style="grid-column:1/-1;color:var(--text-primary);margin-top:1.2vh">对手 10 秒后动手</div>
         <div class="row-lbl">Reactive Omni · 实测</div><div class="row-track"><div class="row-fill accent" style="width:100%"></div></div><div class="row-val" style="color:var(--accent)">100<span class="unit">%</span></div>
         <div class="row-lbl">轮询 15 秒 · 实测</div><div class="row-track"><div class="row-fill" style="width:70%"></div></div><div class="row-val">70<span class="unit">%</span></div>
         <div class="row-lbl">旧版 7 秒出块 · 推算</div><div class="row-track"><div class="row-fill grey" style="width:0%"></div></div><div class="row-val">0<span class="unit">%</span></div>
+        </div>
       </div>
-      <div class="t-meta" style="padding-bottom:4.4vh;text-transform:none;letter-spacing:.04em">对手 30 秒后动手时三者都是 100%。旧版数据 = 实测样本 + 2 × (7 − 1) 秒，是推算，不是实测。</div>
+      <div class="t-meta" style="padding-bottom:4.4vh;text-transform:none;letter-spacing:.04em">每轮还款 100 USDC，对手等 T 秒去取，每格 10 轮。T = 30 秒时三者都是 100%。旧版 = 实测样本 + 2 × (7 − 1) 秒，是推算，不是实测。</div>
     </div>
   </div>
 </section>
 
-<!-- 08 · 结论 + 交互演示（嵌入 reactive-comparison.html） -->
+<!-- 06 · 与 Reactive 上已有借贷项目的区别 · S19 -->
+<section class="slide dark" data-layout="S19" data-animate="four-cards" data-slide-id="compare">
+  <div class="canvas-card">
+    <div class="chrome-min">
+      <div class="l">SecondLine · 差异</div>
+      <div class="r">06 / 07</div>
+    </div>
+    <div style="flex:1;padding:0;display:grid;grid-template-rows:auto 1fr;gap:4vh;min-height:0">
+      <div data-anim="line" style="display:flex;flex-direction:column;gap:2vh">
+        <div style="width:80px;height:2px;background:var(--accent-bright)"></div>
+        <div style="font-family:var(--sans),var(--sans-zh);font-weight:200;line-height:1.06;letter-spacing:-.025em;font-size:min(4.6vw,8.2vh)">和 Reactive 上已有的借贷项目有什么不同</div>
+      </div>
+      <div data-anim="up" style="display:flex;flex-direction:column;justify-content:center;padding-bottom:4.4vh">
+        <div style="display:grid;grid-template-columns:3.2fr 3.4fr 5.4fr;gap:2.4vw;padding-bottom:1.2vh">
+          <div class="t-meta">项目</div><div class="t-meta">它做什么</div><div class="t-meta" style="color:var(--accent-bright)">秒排的区别</div>
+        </div>
+        <div style="display:grid;grid-template-columns:3.2fr 3.4fr 5.4fr;gap:2.4vw;border-top:1px solid rgba(255,255,255,.3);padding:2vh 0">
+          <div style="display:flex;flex-direction:column;gap:.8vh">
+            <div style="font-family:var(--sans),var(--sans-zh);font-weight:400;font-size:max(20px,1.5vw);line-height:1.25;color:var(--paper)">Aave 清算保护</div>
+            <div style="font-family:var(--mono);font-size:max(13px,.8vw);font-weight:500;color:rgba(255,255,255,.6)">Reactive 官方 demo</div>
+          </div>
+          <p class="t-body-sm" style="font-size:max(16px,1.05vw);line-height:1.55">定时（CRON）检查借款人健康度，自动补抵押或还债。</p>
+          <p style="font-family:var(--sans),var(--sans-zh);font-weight:400;font-size:max(16px,1.05vw);line-height:1.55;color:var(--paper)">它保护借款人，靠定时检查；秒排服务存款人退出，由还款事件驱动。</p>
+        </div>
+        <div style="display:grid;grid-template-columns:3.2fr 3.4fr 5.4fr;gap:2.4vw;border-top:1px solid rgba(255,255,255,.3);padding:2vh 0">
+          <div style="display:flex;flex-direction:column;gap:.8vh">
+            <div style="font-family:var(--sans),var(--sans-zh);font-weight:400;font-size:max(20px,1.5vw);line-height:1.25;color:var(--paper)">收益再平衡金库</div>
+            <div style="font-family:var(--mono);font-size:max(13px,.8vw);font-weight:500;color:rgba(255,255,255,.6)">reactive-lending-vault · Vaultus · Zenith</div>
+          </div>
+          <p class="t-body-sm" style="font-size:max(16px,1.05vw);line-height:1.55">监听利率事件，把资金搬到收益更高的池子。</p>
+          <p style="font-family:var(--sans),var(--sans-zh);font-weight:400;font-size:max(16px,1.05vw);line-height:1.55;color:var(--paper)">它追求 APY，晚几秒无所谓；秒排是抢流动性，晚几秒钱就被别人取走。</p>
+        </div>
+        <div style="display:grid;grid-template-columns:3.2fr 3.4fr 5.4fr;gap:2.4vw;border-top:1px solid var(--accent-bright);padding:2vh 0">
+          <div style="display:flex;flex-direction:column;gap:.8vh">
+            <div style="font-family:var(--sans),var(--sans-zh);font-weight:400;font-size:max(20px,1.5vw);line-height:1.25;color:var(--accent-bright)">即时提款队列</div>
+            <div style="font-family:var(--mono);font-size:max(13px,.8vw);font-weight:500;color:rgba(255,255,255,.6)">emilhuseyn/reactive-omni · 本届同赛道</div>
+          </div>
+          <p class="t-body-sm" style="font-size:max(16px,1.05vw);line-height:1.55">流动性经金库自己的 addLiquidity 回来，再回调兑付。只允许回调结算，只能全额兑付。</p>
+          <p style="font-family:var(--sans),var(--sans-zh);font-weight:400;font-size:max(16px,1.05vw);line-height:1.55;color:var(--paper)">秒排监听<b>第三方池子</b>的还款并主动抢回；settleQueue <b>不设权限</b>，有手动兜底；队首可部分兑付；有 60 轮对抗实验证明速度的价值。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 · 总结 · S19 Four Cards -->
+<section class="slide accent" data-layout="S19" data-animate="four-cards" data-slide-id="summary">
+  <div class="canvas-card">
+    <div class="chrome-min">
+      <div class="l">SecondLine · 总结</div>
+      <div class="r">07 / 07</div>
+    </div>
+    <div style="flex:1;padding:0;display:grid;grid-template-rows:auto 1fr auto;gap:5vh;min-height:0">
+      <div data-anim="line" style="display:flex;flex-direction:column;gap:2vh">
+        <div style="width:80px;height:2px;background:#fff"></div>
+        <div style="font-family:var(--sans),var(--sans-zh);font-weight:200;font-size:min(4.6vw,8.2vh);line-height:1.08;letter-spacing:-.025em;color:#fff">还款一到，约 1 秒兑付；<br/>Reactive 停了，谁都能结算</div>
+      </div>
+      <div data-anim="up" style="display:grid;grid-template-columns:repeat(4,1fr);gap:2.4vw;align-items:start;align-self:center">
+        <div style="border-top:1px solid rgba(255,255,255,.45);padding-top:2vh;display:flex;flex-direction:column;gap:1.4vh">
+          <div class="t-meta">— 01 / 痛点</div>
+          <h3 style="font-family:var(--sans),var(--sans-zh);font-weight:400;font-weight:300;font-size:max(24px,2.1vw);line-height:1.18;letter-spacing:-.02em;color:#fff">不用再养机器人</h3>
+          <p style="font-family:var(--sans),var(--sans-zh);font-weight:400;font-size:max(17px,1.15vw);line-height:1.6;color:rgba(255,255,255,.82)">金库想秒级抢回借贷池里的流动性，以前只能自建监听服务，还要管服务器和私钥。</p>
+        </div>
+        <div style="border-top:2px solid #fff;padding-top:2vh;display:flex;flex-direction:column;gap:1.4vh">
+          <div class="t-meta">— 02 / 亮点一</div>
+          <h3 style="font-family:var(--sans),var(--sans-zh);font-weight:400;font-weight:300;font-size:max(24px,2.1vw);line-height:1.18;letter-spacing:-.02em;color:#fff">还款自动兑付</h3>
+          <p style="font-family:var(--sans),var(--sans-zh);font-weight:400;font-size:max(17px,1.15vw);line-height:1.6;color:rgba(255,255,255,.82)">Reactive 监听第三方池子的还款，算好再回调，端到端中位 1.0 秒。</p>
+        </div>
+        <div style="border-top:2px solid #fff;padding-top:2vh;display:flex;flex-direction:column;gap:1.4vh">
+          <div class="t-meta">— 03 / 亮点二</div>
+          <h3 style="font-family:var(--sans),var(--sans-zh);font-weight:400;font-weight:300;font-size:max(24px,2.1vw);line-height:1.18;letter-spacing:-.02em;color:#fff">手动结算兜底</h3>
+          <p style="font-family:var(--sans),var(--sans-zh);font-weight:400;font-size:max(17px,1.15vw);line-height:1.6;color:rgba(255,255,255,.82)">settleQueue 不设权限，谁来调结果都一样，排队的钱不会卡住。</p>
+        </div>
+        <div style="border-top:1px solid rgba(255,255,255,.45);padding-top:2vh;display:flex;flex-direction:column;gap:1.4vh">
+          <div class="t-meta">— 04 / 数据</div>
+          <h3 style="font-family:var(--sans),var(--sans-zh);font-weight:400;font-weight:300;font-size:max(24px,2.1vw);line-height:1.18;letter-spacing:-.02em;color:#fff">快的价值实测过</h3>
+          <p style="font-family:var(--sans),var(--sans-zh);font-weight:400;font-size:max(17px,1.15vw);line-height:1.6;color:rgba(255,255,255,.82)">对手 3 秒后动手：Reactive 抢到率 100%，轮询 15 秒 0%。</p>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:end;border-top:1px solid rgba(255,255,255,.22);padding:2vh 0 4.4vh">
+        <div style="display:flex;flex-direction:column;gap:.6vh">
+          <div class="t-meta" style="text-transform:none;letter-spacing:.04em;color:#fff">queuevault-scan.vercel.app · github.com/debugzhao/reactive-hackathon</div>
+          <div class="t-meta" style="text-transform:none;letter-spacing:.04em">局限：借贷池是模拟的 · 对手延迟是设定值 · 不和同区块 MEV 比速度</div>
+        </div>
+        <div style="font-family:var(--sans);font-weight:300;font-style:italic;font-size:max(22px,1.8vw);letter-spacing:-.02em;color:#fff">Every Second Counts.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 附录 A1 · 产品模型（角色关系图） -->
+<section class="slide" data-layout="S08" data-slide-id="product">
+  <div class="canvas-card" style="background:#fff">
+    <div class="chrome-min">
+      <div class="l">SecondLine · 排队提款，秒级到账</div>
+      <div class="r">附录 A1</div>
+    </div>
+    <div style="flex:1;padding:0 0 4.4vh;display:grid;grid-template-columns:22vw 1fr;gap:3vw;min-height:0">
+      <div data-anim="line" style="display:flex;flex-direction:column;gap:2vh;min-height:0">
+        <div class="t-meta">A1 · Product Model</div>
+        <h2 style="font-family:var(--sans),var(--sans-zh);font-weight:200;font-size:min(4vw,7.2vh);line-height:1.1;letter-spacing:-.025em">六个角色，<br/>抢同一笔钱</h2>
+        <div style="margin-top:auto;border-top:2px solid var(--ink);padding-top:1.8vh;display:flex;flex-direction:column;gap:1.2vh">
+          <div class="t-cat" style="color:var(--text-primary)">核心矛盾</div>
+          <p style="font-family:var(--sans),var(--sans-zh);font-size:max(17px,1.15vw);line-height:1.6;font-weight:400;color:var(--text-secondary)">还款打进的是池子，金库收不到通知；池里的钱先到先得，对手也在抢。</p>
+          <p style="font-family:var(--sans),var(--sans-zh);font-size:max(17px,1.15vw);line-height:1.6;font-weight:400;color:var(--accent)">所以需要 Reactive 替金库盯着池子，而且要比对手快。</p>
+        </div>
+      </div>
+      <div data-anim="img" style="min-height:0;display:flex;align-items:center;justify-content:center">
+        <img src="images/03-model.png" data-image-slot="s08-model-3x2" alt="秒排产品模型：存款人、金库、FIFO 队列、共享借贷池、借款人、Reactive 与对手机器人的关系" style="max-width:100%;max-height:100%;object-fit:contain;display:block">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 附录 A2 · 交互演示（嵌入 reactive-comparison.html） -->
 <section class="slide dark" data-layout="S12" data-slide-id="window">
   <div class="canvas-card">
     <div class="chrome-min">
       <div class="l">SecondLine · 结论</div>
-      <div class="r">08 / 11</div>
+      <div class="r">附录 A2</div>
     </div>
     <div style="flex:1;padding:0 0 4.4vh;display:grid;grid-template-rows:auto 1fr;gap:3vh;min-height:0">
       <div data-anim="line" style="display:flex;flex-direction:column;gap:1.2vh">
-        <div class="t-meta">08 · Every Second Counts · 拖动滑块试试</div>
+        <div class="t-meta">A2 · Every Second Counts · 拖动滑块试试</div>
         <h2 style="font-family:var(--sans),var(--sans-zh);font-weight:200;font-size:min(4vw,7.2vh);line-height:1.06;letter-spacing:-.025em">1–13 秒的窗口，只有<span style="color:var(--accent-bright)">秒级响应</span>进得去</h2>
       </div>
       <div style="display:grid;grid-template-columns:1fr 19vw;gap:3vw;min-height:0">
@@ -1496,13 +1562,13 @@
   </div>
 </section>
 
-<!-- 09 · 实时看板 · S22 Image Hero -->
+<!-- 附录 A3 · 实时看板 · S22 Image Hero -->
 <section class="slide" data-layout="S22" data-animate="image-hero" data-slide-id="dashboard">
   <div class="canvas-card" style="padding:0;display:flex;flex-direction:column;overflow:hidden">
     <div data-anim="img" style="position:relative;flex:0 0 58%;overflow:hidden;background:#05070b">
       <img src="images/10-dashboard.png" data-image-slot="s22-hero-21x9" alt="SecondLine 看板的实时链路：还款、react、回调三段" loading="eager" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%">
       <div class="chrome-min" style="position:absolute;top:0;left:0;right:0;color:rgba(255,255,255,.75);padding:5.6vh 5vw 0">
-        <div class="l">SecondLine · 实时看板 · 09 / 11</div>
+        <div class="l">SecondLine · 实时看板 · 附录 A3</div>
         <div class="r"></div>
       </div>
       <div data-anim="title-block" style="position:absolute;left:5vw;top:11vh;background:var(--paper);padding:3.2vh 3vw;max-width:34vw">
@@ -1522,16 +1588,16 @@
   </div>
 </section>
 
-<!-- 10 · 已验证与局限 · S08 Duo Compare -->
+<!-- 附录 A4 · 已验证与局限 · S08 Duo Compare -->
 <section class="slide grey" data-layout="S08" data-animate="duo-mirror" data-slide-id="limits">
   <div class="canvas-card">
     <div class="chrome-min">
       <div class="l">SecondLine · 边界</div>
-      <div class="r">10 / 11</div>
+      <div class="r">附录 A4</div>
     </div>
     <div style="flex:1;padding:0;display:flex;flex-direction:column;min-height:0">
       <div data-anim="line" style="display:flex;flex-direction:column;gap:1.4vh">
-        <div class="t-meta">10 · Verified vs. Limits</div>
+        <div class="t-meta">A4 · Verified vs. Limits</div>
         <h2 style="font-family:var(--sans),var(--sans-zh);font-weight:200;font-size:min(5.2vw,9.2vh);line-height:1.04;letter-spacing:-.025em">做到了什么，还差什么</h2>
       </div>
       <div class="duo-compare" style="margin-top:6vh;padding-bottom:6vh">
@@ -1556,60 +1622,6 @@
             <li>同一区块内的 MEV 机器人比任何跨链自动化都快，不在比较范围内</li>
             <li>旧版出块是推算；还没有和自建 WebSocket 机器人对比</li>
           </ul>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 11 · 收尾 · Split Closing -->
-<section class="slide split" data-layout="SWISS-CLOSING-ASCII" data-animate="split-statement" data-slide-id="closing">
-  <div class="canvas-card">
-    <div class="split-half">
-      <div class="half b-accent" style="padding:5.6vh 3.6vw 4.4vh;justify-content:space-between;position:relative;overflow:hidden">
-        <canvas class="ascii-bg" aria-hidden="true"></canvas>
-        <div class="chrome-min" style="margin-bottom:0;position:relative;z-index:1">
-          <div class="l">11 / 11</div>
-          <div class="r">Closing</div>
-        </div>
-        <div data-anim="manifesto" style="display:flex;flex-direction:column;gap:2vh;position:relative;z-index:1">
-          <div class="t-meta" style="color:rgba(255,255,255,.78);letter-spacing:.22em;margin-bottom:1.6vh">Track 1</div>
-          <h2 style="font-family:var(--sans),var(--sans-zh);font-size:min(8vw,14vh);line-height:.94;letter-spacing:-.025em;font-weight:200;color:#fff">Every<br/>Second<br/><span style="font-style:italic;font-weight:300">Counts.</span></h2>
-          <div style="font-family:var(--sans),var(--sans-zh);font-size:max(18px,1.2vw);line-height:1.6;color:rgba(255,255,255,.86);font-weight:400;max-width:30ch;margin-top:1.4vh">还款一出现，排队的人约 1 秒就拿到钱。</div>
-        </div>
-        <div data-anim="signature" style="display:flex;justify-content:space-between;align-items:end;border-top:1px solid rgba(255,255,255,.22);padding-top:2vh;position:relative;z-index:1">
-          <div class="t-meta" style="color:rgba(255,255,255,.62)">秒排 SecondLine</div>
-          <div class="t-meta" style="color:rgba(255,255,255,.62)">2026.11.29</div>
-        </div>
-      </div>
-      <div class="half" style="padding:5.6vh 3.6vw 4.4vh;justify-content:space-between">
-        <div class="chrome-min"><div class="l">Takeaways</div><div class="r">03</div></div>
-        <div data-anim="rules" style="display:flex;flex-direction:column;gap:0">
-          <div style="display:grid;grid-template-columns:5.6vw 1fr;gap:1.6vw;align-items:start;padding:2.6vh 0;border-top:1px solid var(--border-subtle)">
-            <div style="font-family:var(--sans);font-weight:200;font-size:min(4.4vw,7.8vh);line-height:.9">01</div>
-            <div>
-              <h3 style="font-family:var(--sans),var(--sans-zh);font-weight:400;font-size:max(20px,1.8vw);line-height:1.2;letter-spacing:-.015em;margin-bottom:1vh">只有 Reactive 能做</h3>
-              <p style="font-family:var(--sans),var(--sans-zh);font-size:max(16px,1vw);line-height:1.6;color:var(--text-secondary);font-weight:400">金库收不到还款调用，需要一个监听事件、立刻上链、又不用服务器的角色。</p>
-            </div>
-          </div>
-          <div style="display:grid;grid-template-columns:5.6vw 1fr;gap:1.6vw;align-items:start;padding:2.6vh 0;border-top:1px solid var(--border-subtle)">
-            <div style="font-family:var(--sans);font-weight:200;font-size:min(4.4vw,7.8vh);line-height:.9">02</div>
-            <div>
-              <h3 style="font-family:var(--sans),var(--sans-zh);font-weight:400;font-size:max(20px,1.8vw);line-height:1.2;letter-spacing:-.015em;margin-bottom:1vh">数据说话</h3>
-              <p style="font-family:var(--sans),var(--sans-zh);font-size:max(16px,1vw);line-height:1.6;color:var(--text-secondary);font-weight:400">端到端中位 1.0 秒；对手 3 秒后动手，Reactive 抢到率 100%，轮询 0%。</p>
-            </div>
-          </div>
-          <div style="display:grid;grid-template-columns:5.6vw 1fr;gap:1.6vw;align-items:start;padding:2.6vh 0;border-top:1px solid var(--border-subtle);border-bottom:2px solid var(--accent)">
-            <div style="font-family:var(--sans);font-weight:200;font-size:min(4.4vw,7.8vh);line-height:.9;color:var(--accent)">03</div>
-            <div>
-              <h3 style="font-family:var(--sans),var(--sans-zh);font-weight:400;font-size:max(20px,1.8vw);line-height:1.2;letter-spacing:-.015em;color:var(--accent);margin-bottom:1vh">下一步</h3>
-              <p style="font-family:var(--sans),var(--sans-zh);font-size:max(16px,1vw);line-height:1.6;color:var(--text-secondary);font-weight:400">接入真实借贷池，补上 WebSocket 机器人的对照实验。</p>
-            </div>
-          </div>
-        </div>
-        <div data-anim="foot" style="display:flex;flex-direction:column;gap:.6vh;align-items:flex-start;padding-bottom:5vh">
-          <div class="t-meta" style="text-transform:none;letter-spacing:.04em;color:var(--text-primary)">queuevault-scan.vercel.app</div>
-          <div class="t-meta" style="text-transform:none;letter-spacing:.04em">github.com/debugzhao/reactive-hackathon</div>
         </div>
       </div>
     </div>
@@ -1883,7 +1895,7 @@ document.addEventListener('keydown',e=>{
 },true);
 document.getElementById('ppt-fullscreen-btn')?.addEventListener('click',e=>{toggleFullscreen();e.currentTarget.blur();});
 
-/* 嵌入页（第 8 页交互演示）里按下的翻页/全屏键，通过 postMessage 转发到这里统一处理 */
+/* 嵌入页（附录 A2 交互演示）里按下的翻页/全屏键，通过 postMessage 转发到这里统一处理 */
 addEventListener('message',e=>{
   const d=e.data;
   if(!d||d.type!=='deck-key')return;
