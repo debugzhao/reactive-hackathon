@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Every Second Counts</title>
+<style>
+/* 已按秒排 PPT 的瑞士风改写：黑底、单一 IKB 亮蓝高亮、直角、1px 发丝线、Inter + JetBrains Mono */
+:root{--ink:#0a0a0a;--paper:#fafaf8;--hl:#5B7BFF;--line:rgba(255,255,255,.16);--dim:rgba(255,255,255,.62);--faint:rgba(255,255,255,.42);
+  --sans:"Inter","Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;--zh:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;--mono:"JetBrains Mono","SF Mono",ui-monospace,monospace}
+*{box-sizing:border-box;border-radius:0!important}
+html,body{height:100%}
+body{margin:0;padding:0;background:transparent;color:var(--paper);font-family:var(--sans),var(--zh);-webkit-font-smoothing:antialiased;overflow:hidden}
+main{height:100%;display:flex;flex-direction:column;gap:14px;max-width:none;margin:0;border:0;background:transparent;padding:0}
+.eyebrow,main>h1,main>h1+p{display:none}
+p{margin:0;color:var(--dim);font-size:15px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:0;background:transparent;padding:0;border:1px solid var(--line)}
+button{border:0;padding:12px;font:inherit;font-size:16px;font-weight:500;background:transparent;color:var(--dim);cursor:pointer;letter-spacing:-.005em}
+button[aria-pressed=true]{background:var(--paper);color:var(--ink);box-shadow:none}
+button:focus-visible,input:focus-visible{outline:1px solid var(--hl);outline-offset:2px}
+.source{border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:transparent;display:flex;justify-content:space-between;align-items:baseline;padding:12px 0;text-align:left}
+.source p{font-family:var(--mono);font-size:14px;letter-spacing:.12em;text-transform:uppercase}
+.source strong{display:block;font-size:28px;font-weight:200;letter-spacing:-.03em;margin:0;font-variant-numeric:tabular-nums}
+.fork{display:none}
+.lanes{display:grid;grid-template-columns:1fr 1fr;gap:16px;flex:1;min-height:0}
+.lane{--accent:var(--hl);border:0;border-top:2px solid var(--accent);padding:14px 0 0;background:transparent;display:flex;flex-direction:column}
+.lane.enemy{--accent:rgba(255,255,255,.7)}
+.lane:before{display:none}
+.lane h2{font-family:var(--mono);font-size:14px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin:0 0 6px;color:var(--accent)}
+.time{font-size:44px;font-weight:200;letter-spacing:-.04em;line-height:1.05;font-variant-numeric:tabular-nums}
+.track{height:8px;background:rgba(255,255,255,.1);margin:12px 0 6px;overflow:hidden}
+.bar{height:100%;background:var(--accent);transition:width .25s}
+.axis{display:flex;justify-content:space-between;font-family:var(--mono);font-size:13px;color:var(--faint)}
+.outcome{border-top:1px solid var(--line);padding-top:10px;margin-top:auto}
+.outcome span{font-size:14px;color:var(--dim)}
+.amount{font-size:34px;font-weight:200;letter-spacing:-.03em;margin:2px 0 0;color:var(--accent);font-variant-numeric:tabular-nums}
+.lane.lost .amount{color:var(--faint)}
+.lane.lost{--accent:rgba(255,255,255,.35)}
+.controls{margin:0;display:flex;align-items:center;gap:16px;border-top:1px solid var(--line);padding-top:12px}
+.controls label{font-family:var(--mono);font-size:14px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.controls input{flex:1;min-width:100px;accent-color:var(--hl)}
+.controls output{font-variant-numeric:tabular-nums;font-size:24px;font-weight:200;min-width:70px;text-align:right}
+.result{border:0;background:var(--paper);color:var(--ink);padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.result p{color:#525252}
+.result strong{display:block;font-size:22px;font-weight:300;color:#002FA7;letter-spacing:-.01em}
+.result[data-state=lose] strong,.result[data-state=tie] strong{color:var(--ink)}
+.note{font-size:14px;line-height:1.5;margin:0;color:var(--faint)}
+</style></head><body><main>
+<div class="eyebrow">EVERY SECOND COUNTS</div><h1>流动性争夺：每一秒都重要</h1><p>同一笔还款，两种自动化方案，不同的提款结果。</p>
+<div class="tabs" role="group" aria-label="选择金库自动化方案"><button id="reactive" aria-pressed="true">Reactive Omni</button><button id="poll" aria-pressed="false">传统 15s 轮询机器人</button></div>
+<div class="source"><p>T = 0s · 借款人还款至共享借贷池</p><strong>2,500 USDC</strong></div><div class="fork"></div>
+<div class="lanes"><section class="lane" id="ours"><h2 id="ourName">Reactive Omni</h2><div class="time" id="ourTime">1.2s</div><p>从还款到提款执行</p><div class="track"><div class="bar" id="ourBar"></div></div><div class="axis"><span>0s</span><span>10s</span></div><div class="outcome"><span id="ourStatus">率先取回资金</span><div class="amount" id="ourAmount">2,500 USDC</div></div></section>
+<section class="lane enemy" id="enemy"><h2>对手机器人</h2><div class="time" id="enemyTime">3.0s</div><p>从还款到提款执行</p><div class="track"><div class="bar" id="enemyBar"></div></div><div class="axis"><span>0s</span><span>10s</span></div><div class="outcome"><span id="enemyStatus">错过本次机会</span><div class="amount" id="enemyAmount">0 USDC</div></div></section></div>
+<div class="controls"><label for="delay">调整对手响应速度</label><input id="delay" type="range" min="0.2" max="10" step="0.1" value="3"><output id="delayValue" for="delay">3.0s</output></div>
+<div class="result" id="result" data-state="win" aria-live="polite"><div><p>提款队列状态</p><strong id="resultTitle">全部兑付</strong></div><p id="resultText">金库率先取得流动性，按 FIFO 完成兑付。</p></div>
+<p class="note">演示假设：双方均有足够提款额度，竞争同一笔 2,500 USDC；响应时间为示意参数，非固定交易耗时。同一时刻的结果取决于链上交易排序，不代表真实市场胜率。</p>
+</main><script>
+(()=>{const $=id=>document.getElementById(id);let mode='reactive';function render(){const own=mode==='reactive'?1.2:7.5,opp=Number($('delay').value),tie=Math.abs(own-opp)<0.00001,win=own<opp&&!tie; $('reactive').setAttribute('aria-pressed',mode==='reactive');$('poll').setAttribute('aria-pressed',mode==='poll');$('ourName').textContent=mode==='reactive'?'Reactive Omni':'传统 15s 轮询机器人';$('ourTime').textContent=own.toFixed(1)+'s';$('enemyTime').textContent=$('delayValue').textContent=opp.toFixed(1)+'s';$('ourBar').style.width=own*10+'%';$('enemyBar').style.width=opp*10+'%';$('ours').classList.toggle('lost',!win);$('enemy').classList.toggle('lost',win||tie);$('ourStatus').textContent=tie?'等待链上排序':win?'率先取回资金':'流动性已被取走';$('enemyStatus').textContent=tie?'等待链上排序':win?'错过本次机会':'率先取回资金';$('ourAmount').textContent=tie?'不确定':win?'2,500 USDC':'0 USDC';$('enemyAmount').textContent=tie?'不确定':win?'0 USDC':'2,500 USDC';$('result').dataset.state=tie?'tie':win?'win':'lose';$('resultTitle').textContent=tie?'结算结果不确定':win?'全部兑付':'继续等待';$('resultText').textContent=tie?'最终结果取决于链上交易排序。':win?'金库率先取得流动性，按 FIFO 完成兑付。':'对手先取走资金，用户需等待下一次流动性释放。';} $('reactive').onclick=()=>{mode='reactive';render()};$('poll').onclick=()=>{mode='poll';render()};$('delay').oninput=render;render();})();
+</script><script>
+document.addEventListener('keydown',e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  const onSlider=e.target&&e.target.tagName==='INPUT';
+  const nav=['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','PageUp','PageDown','Home','End','Escape'];
+  const k=e.key||'';
+  if((nav.includes(k)&&!onSlider)||k.toLowerCase()==='f'||k.toLowerCase()==='b'){
+    e.preventDefault();
+    parent.postMessage({type:'deck-key',key:k,code:e.code},'*');
+  }
+});
+</script></body></html>
