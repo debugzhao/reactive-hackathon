@@ -13,3 +13,8 @@ queue-vault/deployments/devnet.json
 
 # Amp orb portal metadata
 .amp/portals/*
+
+# 本地工具配置与个人学习笔记，不入库
+.agents/
+.claude/
+notes/
