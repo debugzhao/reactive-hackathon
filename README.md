@@ -9,7 +9,7 @@ SecondLine gives DeFi vaults **second-level liquidity capture and automatic queu
 | 🔗 | Link |
 |---|---|
 | Live dashboard | <https://queuevault-scan.vercel.app> |
-| Pitch deck | [`ppt/index.en.html`](ppt/index.en.html) (English; [Chinese](ppt/index.html)) — single HTML file, open in a browser, press F for fullscreen) |
+| Pitch deck | [`ppt/index.en.html`](ppt/index.en.html) (English; [Chinese](ppt/index.html)) — single HTML file, open in a browser, press F for fullscreen |
 | Product & technical design (Chinese) | [`docs/即时结算提款队列-产品与技术方案.md`](docs/即时结算提款队列-产品与技术方案.md) |
 | Reproduction guide: contracts / scripts / dashboard (Chinese) | [`queue-vault/README.md`](queue-vault/README.md) |
 | Benchmark report (Chinese) | [`queue-vault/bench/results/REPORT.md`](queue-vault/bench/results/REPORT.md) |
