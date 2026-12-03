@@ -124,8 +124,8 @@ cd queue-vault && forge install && forge test   # 42 tests, ~10 seconds
 ## Quick start
 
 ```bash
-git clone --recursive https://github.com/debugzhao/reactive-hackathon.git
-cd reactive-hackathon/queue-vault
+git clone --recursive https://github.com/debugzhao/secondline.git
+cd secondline/queue-vault
 cp .env.example .env      # test-wallet private key only; .env is gitignored
 bash bin/deploy.sh        # deploy to Base Sepolia + Lasna
 bash bin/loop.sh          # queue → repay → Reactive recalls → prints the 3 txs and latency

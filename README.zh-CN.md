@@ -124,8 +124,8 @@ cd queue-vault && forge install && forge test   # 42 个测试，约 10 秒
 ## 快速开始
 
 ```bash
-git clone --recursive https://github.com/debugzhao/reactive-hackathon.git
-cd reactive-hackathon/queue-vault
+git clone --recursive https://github.com/debugzhao/secondline.git
+cd secondline/queue-vault
 cp .env.example .env      # 只填测试钱包私钥，.env 已 gitignore
 bash bin/deploy.sh        # 部署到 Base Sepolia + Lasna
 bash bin/loop.sh          # 排队 → 还款 → Reactive 抢回 → 打印三段交易和延迟

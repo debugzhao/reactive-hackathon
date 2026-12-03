@@ -1,4 +1,4 @@
-# ⚡ queue-vault｜即时结算提款队列
+# queue-vault｜即时结算提款队列
 
 Reactive Omni Buildathon · 赛道 1 Every Second Counts。设计文档见 [`../docs/即时结算提款队列-产品与技术方案.md`](../docs/即时结算提款队列-产品与技术方案.md)。
 
@@ -58,7 +58,7 @@ forge test            # 42 个测试，约 10 秒
 | Base Sepolia（对手钱包） | — | ≥ 0.005 ETH | `cast wallet new` 生成，从主钱包转一点 |
 | Lasna | ≥ 1.5 lREACT | ≥ 10 lREACT | 在 Ethereum Sepolia 上给 `0x9b9BB25f1A81078C544C829c5EB7822d747Cf434` 转 ETH，1 ETH → 100 lREACT，见[速查表](../docs/cheatsheet.md) |
 
-> 💰 react 计费约为 `(gas_used + 100k) × gasprice`。本地实测单次 react 的 gas 是 2 万到 48 万，按 100 gwei 算，每次约 0.012–0.058 lREACT（🔎 以链上实测为准）。延迟基准每轮约 3 次 react。
+> react 计费约为 `(gas_used + 100k) × gasprice`。本地实测单次 react 的 gas 是 2 万到 48 万，按 100 gwei 算，每次约 0.012–0.058 lREACT（以链上实测为准）。延迟基准每轮约 3 次 react。
 
 ```bash
 cp .env.example .env      # 填 PRIVATE_KEY（可复用 starter/.env 的同一个测试私钥）
@@ -72,7 +72,7 @@ DEMO_DEPOSIT=50000000000 CALLBACK_BUDGET=300 REACTIVE_FUND=10000000000000000000 
 bash bin/loop.sh          # 排队（缓冲现金 + 2,000）→ 还款 2,500 → Reactive 抢回 → 打印三段交易和延迟
 bash bin/status.sh        # 队列、池子、Reactive 预算与欠费、Settler 余额与欠费
 bash bin/trace.sh <tx>    # 给定 Base 上的触发交易，找出 Lasna react 和 Base 回调
-bash bin/verify.sh        # Sourcify 开源验证（Base Sepolia 是否支持 Sourcify 🔎 待核实，备选 Basescan）
+bash bin/verify.sh        # Sourcify 开源验证（Base Sepolia 是否支持 Sourcify 待核实，备选 Basescan）
 ```
 
 地址写在 `deployments/testnet.json`（入库），后续步骤都从这里读。
@@ -99,7 +99,7 @@ bash bin/verify.sh        # Sourcify 开源验证（Base Sepolia 是否支持 So
 | ② Lasna `react` → `SettleRequested` | [`0x21302c24…4ffd`](https://lasna.reactscan.net/tx/0x21302c24f0ee487c1d4812854a0d41d95dfc338cff178824cd2910200cb54ffd) | 8960261 | 1795335823 |
 | ③ Base 回调 `ReactiveSettled` | [`0x82361a1e…eb35`](https://sepolia.basescan.org/tx/0x82361a1e48d309757d56e9beb4a489f40f205c31fd823d980183826e41afeb35) | 62069785 | 1795335825 |
 
-⏱ 链上端到端 **1 秒**（③ − ①）；Base 上相隔 **7 个区块**（约 200ms 一个块，约 1.4 秒）。② 的时间戳比 ① 早 1 秒：两条链的时间戳都是整秒，并且各自取整，跨链相减会出现 ±1s 误差，单看 Base→Lasna 这一段没有意义，以端到端为准。
+链上端到端 **1 秒**（③ − ①）；Base 上相隔 **7 个区块**（约 200ms 一个块，约 1.4 秒）。② 的时间戳比 ① 早 1 秒：两条链的时间戳都是整秒，并且各自取整，跨链相减会出现 ±1s 误差，单看 Base→Lasna 这一段没有意义，以端到端为准。
 
 **完整链路 #2**（触发源：借款人还款 `Repaid`，Reactive 把流动性从池子抢回并兑付；延迟基准第 1 个样本）
 
@@ -131,7 +131,7 @@ npm run history                                  # 导出实验期链上事件 �
 | `poller.ts` | 对照组：每 P 秒检查一次，**和 QueueReactive 用同一条判定规则** | 运行时 Reactive 必须暂停 |
 | `report.ts` | 中位数 / P95（nearest-rank）、抢到率表、旧版推算、Mermaid 图 | 推算明确标注“推算” |
 | `export-history.ts` | 按实验 CSV 定位 Base 区块区间，导出这些区间和 Lasna 全段的原始日志及精确时间戳 | 看板在浏览器里从新往旧回填，离实验越久越慢；预打包后打开即有完整链路和延迟图，实时回填只补导出之后的区块 |
-| `devnet-relay.ts` | ⚠️ 只用于本地：模拟 Reactive 网络，验证脚本本身能跑通 | 延迟是人为设定的，没有实验意义 |
+| `devnet-relay.ts` | 只用于本地：模拟 Reactive 网络，验证脚本本身能跑通 | 延迟是人为设定的，没有实验意义 |
 
 ### 实测结果（2026-11-28，完整报告见 [`bench/results/REPORT.md`](bench/results/REPORT.md)）
 
@@ -152,10 +152,10 @@ npm run history                                  # 导出实验期链上事件 �
 
 只读实时看板，不接钱包、不发交易。页面上的数字全部来自 RPC 实时读取；唯一的静态数据是构建时打包进来的 `bench/results/**/*.csv`。支持中英文：右上角切换，或在 URL 上加 `?lang=zh` / `?lang=en`。
 
-> 📦 前端是独立仓库 [debugzhao/queuevault-scan](https://github.com/debugzhao/queuevault-scan)，以 git submodule 挂在 `queue-vault/web`。它在构建时读取上一级的 `deployments/` 和 `bench/results/`，所以要在本仓库里使用：
+> 前端是独立仓库 [debugzhao/queuevault-scan](https://github.com/debugzhao/queuevault-scan)，以 git submodule 挂在 `queue-vault/web`。它在构建时读取上一级的 `deployments/` 和 `bench/results/`，所以要在本仓库里使用：
 >
 > ```bash
-> git clone --recursive https://github.com/debugzhao/reactive-hackathon.git   # 新 clone
+> git clone --recursive https://github.com/debugzhao/secondline.git   # 新 clone
 > git submodule update --init queue-vault/web                                 # 已 clone 过
 > ```
 >
@@ -182,7 +182,7 @@ npm run check:abi      # 把 src/abi.ts 每个签名与 forge inspect 的输出�
 |---|---|---|
 | `VITE_NETWORK` | 有 testnet.json 用 testnet，否则 devnet | 读哪个部署文件 |
 | `VITE_BASE_RPC_URL` | `https://sepolia.base.org`（devnet：`http://127.0.0.1:8546`） | 测试网上 view 调用经 Multicall3 合并 |
-| `VITE_LASNA_RPC_URL` | `https://lasna-rpc.rnk.dev/` | 浏览器跨域是否放行 🔎 待核实；不放行就换一个支持 CORS 的 RPC |
+| `VITE_LASNA_RPC_URL` | `https://lasna-rpc.rnk.dev/` | 浏览器跨域是否放行待核实；不放行就换一个支持 CORS 的 RPC |
 | `VITE_POLL_MS` | `2000` | 增量轮询间隔；录演示视频时可以设成 `1000`，节点状态切换更跟手 |
 | `VITE_LOG_CHUNK` | `5000` | 单次 getLogs 的区块跨度，公共 RPC 报范围过大时调小 |
 | `VITE_LOOKBACK_BLOCKS` | `20000` | 部署文件没有 `baseBlock` / `lasnaBlock` 时往回扫的区块数 |
@@ -195,7 +195,7 @@ npm run check:abi      # 把 src/abi.ts 每个签名与 forge inspect 的输出�
 
 > 地址和实验数据都在**构建时**打包：重新部署合约或跑完实验后要重新 build。开发模式下 `deployments/` 和 `bench/results/` 有变化时页面会自动刷新。
 >
-> 浏览器链接：Base 用 `sepolia.basescan.org`，Lasna 用 `lasna.reactscan.net/tx/`（地址页路径 🔎 待核实）；devnet 下不生成链接。
+> 浏览器链接：Base 用 `sepolia.basescan.org`，Lasna 用 `lasna.reactscan.net/tx/`（地址页路径 待核实）；devnet 下不生成链接。
 
 ## 5. 关键参数
 
