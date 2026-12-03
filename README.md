@@ -152,6 +152,15 @@ No testnet funds? `bash bin/devnet.sh` spins up anvil plus a simulated relay in 
 - An attacker can spend cheap Base gas to spam events and burn lREACT (asymmetric cost); thresholds, callback budgets and the circuit breaker mitigate this.
 - The "legacy ~7 s blocks" row is a projection (measured latency + 2 × 6 s), not a measurement.
 
+## License
+
+[MIT](LICENSE) for the contracts, scripts, tests, benchmarks and docs in this repository.
+
+Two things are not covered by it:
+
+- The pitch deck under [`ppt/`](ppt/) is built on the [guizang-ppt-skill](https://github.com/op7418/guizang-ppt-skill) template, which is AGPL-3.0, so the deck stays under AGPL-3.0.
+- Git submodules (`forge-std`, `reactive-lib-omni`, `openzeppelin-contracts`, `queuevault-scan`) keep their own licenses.
+
 ## Acknowledgements
 
 [Reactive Network](https://reactive.network) · [ETHPanda Reactive Builder Camp](https://web3career.build/zh/programs/reactive-builder-camp) · [Reactive Omni Buildathon (DoraHacks)](https://dorahacks.io/hackathon/reactive-omni-buildathon/detail)

@@ -152,6 +152,15 @@ bash bin/status.sh        # 查看队列、池子、Reactive 预算
 - 攻击者可以在 Base 上用便宜的 gas 刷事件消耗 lREACT（非对称成本），目前靠门槛、回调预算和熔断缓解。
 - “旧版 7 秒出块”一行是推算（实测延迟 + 2 × 6 秒），不是实测。
 
+## 许可证
+
+本仓库的合约、脚本、测试、实验代码和文档采用 [MIT](LICENSE) 许可证。
+
+有两部分不在 MIT 范围内：
+
+- [`ppt/`](ppt/) 下的演示文稿基于 [guizang-ppt-skill](https://github.com/op7418/guizang-ppt-skill) 模板制作，该模板是 AGPL-3.0，所以演示文稿沿用 AGPL-3.0。
+- Git 子模块（`forge-std`、`reactive-lib-omni`、`openzeppelin-contracts`、`queuevault-scan`）沿用各自的许可证。
+
 ## 致谢
 
 [Reactive Network](https://reactive.network) · [ETHPanda Reactive Builder Camp](https://web3career.build/zh/programs/reactive-builder-camp) · [Reactive Omni Buildathon（DoraHacks）](https://dorahacks.io/hackathon/reactive-omni-buildathon/detail)
