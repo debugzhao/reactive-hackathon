@@ -1,4 +1,4 @@
-# ⚡ SecondLine 秒排
+# SecondLine 秒排
 
 **Your exit, settled in seconds.** · English | [简体中文](README.zh-CN.md)
 
@@ -6,7 +6,7 @@
 
 SecondLine gives DeFi vaults **second-level liquidity capture and automatic queue settlement — without building their own low-latency automation infrastructure**.
 
-| 🔗 | Link |
+| Resource | Link |
 |---|---|
 | Live dashboard | <https://queuevault-scan.vercel.app> |
 | Pitch deck | [`ppt/index.en.html`](ppt/index.en.html) (English; [Chinese](ppt/index.html)) — single HTML file, open in a browser, press F for fullscreen |
@@ -18,11 +18,11 @@ SecondLine gives DeFi vaults **second-level liquidity capture and automatic queu
 
 ---
 
-## 🎯 In one sentence
+## In one sentence
 
 The moment liquidity reappears in a lending pool, SecondLine pulls it back for queued withdrawers and pays them in FIFO order within **~1 second** — ahead of other depositors' bots, with **no server and no hot wallet**.
 
-## 😣 The problem
+## The problem
 
 A vault parks most of its funds in a shared lending pool to earn yield. When the pool is near 100% utilization, withdrawals have to wait in a queue.
 
@@ -34,11 +34,11 @@ A vault parks most of its funds in a shared lending pool to earn yield. When the
 
 | Who | What they get |
 |---|---|
-| 👩 Depositors | Paid within seconds of queueing; FIFO order and price are enforced on-chain, and queued funds can't be taken by instant withdrawals that jump the line |
-| 🧑‍💼 Vault managers | A reliable exit path means a smaller cash buffer and more capital lent out — with zero ops |
-| 🏦 Integrators | Predictable exit times and open, auditable rules |
+| Depositors | Paid within seconds of queueing; FIFO order and price are enforced on-chain, and queued funds can't be taken by instant withdrawals that jump the line |
+| Vault managers | A reliable exit path means a smaller cash buffer and more capital lent out — with zero ops |
+| Integrators | Predictable exit times and open, auditable rules |
 
-## 🛰️ How it works
+## How it works
 
 ```
 Base Sepolia  MockPool.repay()          ① emit Repaid(availableLiquidity)    repayment lands in the pool; vault code never runs
@@ -54,14 +54,14 @@ Base Sepolia  QueueSettler.onSettle()   ③ vault.settleQueue(N): recall the sho
 
 | # | Job | Details |
 |---|---|---|
-| 1 | 👂 Watches two event sources | The vault's `LiquiditySnapshot` (queue state) + the pool's `Repaid` (liquidity appears) |
-| 2 | 🧠 Mirrors the queue and decides | Computes "how much can be paid right now" on Lasna; skips amounts below the threshold to save callback fees |
-| 3 | ⚡ Calls back in about a second | Cross-chain callback to `QueueSettler` on Base; recall + payout happen in one transaction |
-| 4 | 🛡️ Guards its budget | Callback cap, auto-unsubscribe and a 60-second circuit breaker so event spam can't drain lREACT |
+| 1 | Watches two event sources | The vault's `LiquiditySnapshot` (queue state) + the pool's `Repaid` (liquidity appears) |
+| 2 | Mirrors the queue and decides | Computes "how much can be paid right now" on Lasna; skips amounts below the threshold to save callback fees |
+| 3 | Calls back in about a second | Cross-chain callback to `QueueSettler` on Base; recall + payout happen in one transaction |
+| 4 | Guards its budget | Callback cap, auto-unsubscribe and a 60-second circuit breaker so event spam can't drain lREACT |
 
 > Why Omni specifically? With the legacy ~7-second block time, a round trip takes well over ten seconds and misses the window right after a repayment. Omni's ~1-second blocks are what make it win against most non-MEV competitors for the first time.
 
-## 📊 On-chain results (2026-11-28)
+## On-chain results (2026-11-28)
 
 All numbers come from real transactions on Base Sepolia ↔ Lasna. The primary metric is **Base block delta × 200 ms** (same chain, 0.2 s resolution).
 
@@ -76,9 +76,9 @@ All numbers come from real transactions on Base Sepolia ↔ Lasna. The primary m
 
 | Approach | T = 3s | T = 10s | T = 30s | Vault recall time (median) |
 |---|---|---|---|---|
-| 🔁 Reactive Omni (measured) | **100%** | **100%** | **100%** | ≈ 1.1–1.2 s |
-| 🤖 15-second polling bot (measured) | 0% | 70% | 100% | ≈ 7.1–8.0 s |
-| 🐢 Legacy ~7 s blocks (projected) | 0% | 0% | 100% | — |
+| Reactive Omni (measured) | **100%** | **100%** | **100%** | ≈ 1.1–1.2 s |
+| 15-second polling bot (measured) | 0% | 70% | 100% | ≈ 7.1–8.0 s |
+| Legacy ~7 s blocks (projected) | 0% | 0% | 100% | — |
 
 > Takeaway: after a repayment, liquidity belongs to whoever arrives first within a ~1–13 second window. Omni settles cross-chain in about one second and won all 30 rounds; whether polling wins depends on luck; legacy 7-second blocks never make it into the window.
 
@@ -86,7 +86,7 @@ First full trace (verify it in the explorers):
 
 repay [`0x8705…f00b`](https://sepolia.basescan.org/tx/0x87056af304ec2c103c1897cb6efed08d0427b215dc69e3ccfa7e22acbaddf00b) → react [`0x9111…9b54`](https://lasna.reactscan.net/tx/0x91113ef37e4326e4c160f99cb5712d856dc846019a04fd0eedfe3b777b1d9b54) → callback & payout [`0xc3bb…9d51`](https://sepolia.basescan.org/tx/0xc3bb14d1ca79e22395ab1844cd65a4f0117afab03c2f0d311755d53657419d51)
 
-## 📜 Contracts & deployments
+## Contracts & deployments
 
 | Contract | Chain | Role | Address |
 |---|---|---|---|
@@ -98,7 +98,7 @@ repay [`0x8705…f00b`](https://sepolia.basescan.org/tx/0x87056af304ec2c103c1897
 
 > `QueueVault` and `QueueReactive` share an address only because the deployer had the same nonce on both chains; they are two different contracts on two different chains.
 
-## 🔐 Key design choices
+## Key design choices
 
 | Choice | Why |
 |---|---|
@@ -109,7 +109,7 @@ repay [`0x8705…f00b`](https://sepolia.basescan.org/tx/0x87056af304ec2c103c1897
 | Permissionless `settleQueue` | Reactive is the fast lane; if it ever stops, anyone can settle manually |
 | `try/catch` on pool recalls; failed transfers become claimable | Settlement never reverts, so the queue can't get stuck |
 
-## 🧪 Tests
+## Tests
 
 ```bash
 cd queue-vault && forge install && forge test   # 42 tests, ~10 seconds
@@ -121,7 +121,7 @@ cd queue-vault && forge install && forge test   # 42 tests, ~10 seconds
 | Integration (15) | Feeds real emitted events into `react()`: full pipeline, budget exhaustion, circuit breaker, auth, worst-case gas |
 | Invariants I1–I12 | 11 actions randomly interleaved, 256 runs × 100 steps: solvency, FIFO, no overpayment, PPS never drops, settle never reverts |
 
-## 🚀 Quick start
+## Quick start
 
 ```bash
 git clone --recursive https://github.com/debugzhao/reactive-hackathon.git
@@ -134,17 +134,17 @@ bash bin/status.sh        # queue, pool and Reactive budget at a glance
 
 No testnet funds? `bash bin/devnet.sh` spins up anvil plus a simulated relay in one command. Experiment scripts, dashboard deployment, env vars and troubleshooting are in [`queue-vault/README.md`](queue-vault/README.md).
 
-## 🗂️ Repository layout
+## Repository layout
 
 | Path | Contents |
 |---|---|
-| [`queue-vault/`](queue-vault/) | 🏁 Main project: `src/` contracts, `test/` tests, `bin/` deploy & ops scripts, `bench/` experiments (TypeScript + viem) |
+| [`queue-vault/`](queue-vault/) | Main project: `src/` contracts, `test/` tests, `bin/` deploy & ops scripts, `bench/` experiments (TypeScript + viem) |
 | [`queue-vault/web/`](queue-vault/web/) | Live dashboard (Vite + React + viem), git submodule → [debugzhao/queuevault-scan](https://github.com/debugzhao/queuevault-scan) |
 | [`ppt/`](ppt/) | Pitch deck (single HTML file) |
 | [`docs/`](docs/) | Product & technical design, Reactive cheatsheet, FAQ |
 | [`starter/`](starter/) | Minimal "event → react() → callback" template from the ETHPanda × Reactive Builder Camp |
 
-## ⚠️ Limitations
+## Limitations
 
 - `MockPool` is a testnet stand-in that keeps only the "first-come-first-served liquidity" property — no liquidations or bad debt. The roadmap is to plug in real Aave / Morpho markets.
 - The competitor delay T in the race experiment is set by us; it proves a relative time window, not real-market win rates.
@@ -152,7 +152,7 @@ No testnet funds? `bash bin/devnet.sh` spins up anvil plus a simulated relay in 
 - An attacker can spend cheap Base gas to spam events and burn lREACT (asymmetric cost); thresholds, callback budgets and the circuit breaker mitigate this.
 - The "legacy ~7 s blocks" row is a projection (measured latency + 2 × 6 s), not a measurement.
 
-## 🙏 Acknowledgements
+## Acknowledgements
 
 [Reactive Network](https://reactive.network) · [ETHPanda Reactive Builder Camp](https://web3career.build/zh/programs/reactive-builder-camp) · [Reactive Omni Buildathon (DoraHacks)](https://dorahacks.io/hackathon/reactive-omni-buildathon/detail)
 

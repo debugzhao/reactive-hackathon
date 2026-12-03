@@ -1,4 +1,4 @@
-# ⚡ 秒排 SecondLine
+# 秒排 SecondLine
 
 **排队提款，秒级到账。** · [English](README.md) | 简体中文
 
@@ -6,7 +6,7 @@
 
 秒排（秒级排队提款）让 DeFi 金库**无需自建低延迟自动化基础设施**，即可获得秒级流动性捕获和自动兑付能力。
 
-| 🔗 | 链接 |
+| 资源 | 链接 |
 |---|---|
 | 实时看板 | <https://queuevault-scan.vercel.app> |
 | 路演 PPT | [`ppt/index.html`](ppt/index.html)（单文件，浏览器打开，F 全屏） |
@@ -18,11 +18,11 @@
 
 ---
 
-## 🎯 一句话
+## 一句话
 
 借贷池里的流动性一出现，就在约 **1 秒**内替排队用户抢回来、按 FIFO 兑付，抢在其他存款人的机器人前面，而且**不跑服务器、不托管私钥**。
 
-## 😣 解决什么问题
+## 解决什么问题
 
 金库把大部分资金存进共享借贷池生息。池子利用率接近 100% 时，用户提款只能排队。
 
@@ -34,11 +34,11 @@
 
 | 角色 | 得到什么 |
 |---|---|
-| 👩 存款人 | 排队后秒级到账，FIFO 顺序和价格写在合约里，排队资金不会被插队的即时提款拿走 |
-| 🧑‍💼 金库管理人 | 退出路径可靠，现金缓冲可以留得更少，借出比例更高；零运维 |
-| 🏦 集成方 | 退出时间可预期，规则开源可审计 |
+| 存款人 | 排队后秒级到账，FIFO 顺序和价格写在合约里，排队资金不会被插队的即时提款拿走 |
+| 金库管理人 | 退出路径可靠，现金缓冲可以留得更少，借出比例更高；零运维 |
+| 集成方 | 退出时间可预期，规则开源可审计 |
 
-## 🛰️ 工作原理
+## 工作原理
 
 ```
 Base Sepolia  MockPool.repay()          ① emit Repaid(availableLiquidity)    还款进池子，金库代码不执行
@@ -54,14 +54,14 @@ Base Sepolia  QueueSettler.onSettle()   ③ vault.settleQueue(N)：从池里取�
 
 | # | 职责 | 说明 |
 |---|---|---|
-| 1 | 👂 监听两个事件源 | 金库的 `LiquiditySnapshot`（队列状态）+ 池子的 `Repaid`（流动性出现） |
-| 2 | 🧠 维护队列镜像并判断 | 在 Lasna 上算出“这次能兑付多少”，低于门槛不触发，省回调费 |
-| 3 | ⚡ 秒级回调 | 跨链回调 Base 上的 `QueueSettler`，取回 + 兑付在同一笔交易里完成 |
-| 4 | 🛡️ 管理预算 | 回调次数上限、自动退订、60 秒熔断，防止被刷事件耗尽 lREACT |
+| 1 | 监听两个事件源 | 金库的 `LiquiditySnapshot`（队列状态）+ 池子的 `Repaid`（流动性出现） |
+| 2 | 维护队列镜像并判断 | 在 Lasna 上算出“这次能兑付多少”，低于门槛不触发，省回调费 |
+| 3 | 秒级回调 | 跨链回调 Base 上的 `QueueSettler`，取回 + 兑付在同一笔交易里完成 |
+| 4 | 管理预算 | 回调次数上限、自动退订、60 秒熔断，防止被刷事件耗尽 lREACT |
 
 > 为什么必须是 Omni？旧版约 7 秒出块，一来一回要十几秒，进不了还款后那几秒的窗口。Omni 约 1 秒出块，才第一次能赢过大多数非 MEV 级别的对手。
 
-## 📊 链上实测（2026-11-28）
+## 链上实测（2026-11-28）
 
 全部数据来自 Base Sepolia ↔ Lasna 上的真实交易。主指标用 **Base 区块差 × 200ms**（同一条链，精度 0.2 秒）。
 
@@ -76,9 +76,9 @@ Base Sepolia  QueueSettler.onSettle()   ③ vault.settleQueue(N)：从池里取�
 
 | 方案 | T = 3s | T = 10s | T = 30s | 金库取回耗时（中位数） |
 |---|---|---|---|---|
-| 🔁 Reactive Omni（实测） | **100%** | **100%** | **100%** | ≈ 1.1–1.2 秒 |
-| 🤖 轮询 15 秒（实测） | 0% | 70% | 100% | ≈ 7.1–8.0 秒 |
-| 🐢 旧版约 7 秒出块（推算） | 0% | 0% | 100% | — |
+| Reactive Omni（实测） | **100%** | **100%** | **100%** | ≈ 1.1–1.2 秒 |
+| 轮询 15 秒（实测） | 0% | 70% | 100% | ≈ 7.1–8.0 秒 |
+| 旧版约 7 秒出块（推算） | 0% | 0% | 100% | — |
 
 > 结论：还款后的流动性在约 1–13 秒的窗口里属于先到者。Omni 约 1 秒完成跨链结算，30 轮全胜；轮询能不能赢全看运气；旧版 7 秒出块进不了这个窗口。
 
@@ -86,7 +86,7 @@ Base Sepolia  QueueSettler.onSettle()   ③ vault.settleQueue(N)：从池里取�
 
 还款 [`0x8705…f00b`](https://sepolia.basescan.org/tx/0x87056af304ec2c103c1897cb6efed08d0427b215dc69e3ccfa7e22acbaddf00b) → react [`0x9111…9b54`](https://lasna.reactscan.net/tx/0x91113ef37e4326e4c160f99cb5712d856dc846019a04fd0eedfe3b777b1d9b54) → 回调兑付 [`0xc3bb…9d51`](https://sepolia.basescan.org/tx/0xc3bb14d1ca79e22395ab1844cd65a4f0117afab03c2f0d311755d53657419d51)
 
-## 📜 合约与部署地址
+## 合约与部署地址
 
 | 合约 | 链 | 作用 | 地址 |
 |---|---|---|---|
@@ -98,7 +98,7 @@ Base Sepolia  QueueSettler.onSettle()   ③ vault.settleQueue(N)：从池里取�
 
 > QueueVault 和 QueueReactive 地址相同，是因为部署钱包在两条链上的 nonce 恰好一致；它们是两条链上的两个不同合约。
 
-## 🔐 关键设计
+## 关键设计
 
 | 设计 | 为什么 |
 |---|---|
@@ -109,7 +109,7 @@ Base Sepolia  QueueSettler.onSettle()   ③ vault.settleQueue(N)：从池里取�
 | `settleQueue` 不设权限 | Reactive 是快通道；Reactive 停了任何人都能手动兜底 |
 | 池子取回 `try/catch`，坏接收者转 claimable | 结算永不 revert，队列不会卡死 |
 
-## 🧪 测试
+## 测试
 
 ```bash
 cd queue-vault && forge install && forge test   # 42 个测试，约 10 秒
@@ -121,7 +121,7 @@ cd queue-vault && forge install && forge test   # 42 个测试，约 10 秒
 | 集成（15） | 用真实 emit 的事件喂给 `react()`：全链路、预算耗尽、熔断、鉴权、最坏 gas |
 | 不变量 I1–I12 | 11 种动作随机交错，256 轮 × 100 步：偿付能力、FIFO、不多付、PPS 不降、settle 永不 revert |
 
-## 🚀 快速开始
+## 快速开始
 
 ```bash
 git clone --recursive https://github.com/debugzhao/reactive-hackathon.git
@@ -134,17 +134,17 @@ bash bin/status.sh        # 查看队列、池子、Reactive 预算
 
 本地不想花测试币：`bash bin/devnet.sh` 一条命令起 anvil + 模拟中继。实验脚本、看板部署、环境变量和常见问题见 [`queue-vault/README.md`](queue-vault/README.md)。
 
-## 🗂️ 仓库结构
+## 仓库结构
 
 | 路径 | 内容 |
 |---|---|
-| [`queue-vault/`](queue-vault/) | 🏁 主项目：`src/` 合约、`test/` 测试、`bin/` 部署运维脚本、`bench/` 实验（TypeScript + viem） |
+| [`queue-vault/`](queue-vault/) | 主项目：`src/` 合约、`test/` 测试、`bin/` 部署运维脚本、`bench/` 实验（TypeScript + viem） |
 | [`queue-vault/web/`](queue-vault/web/) | 实时看板（Vite + React + viem），git submodule → [debugzhao/queuevault-scan](https://github.com/debugzhao/queuevault-scan) |
 | [`ppt/`](ppt/) | 路演 PPT（单 HTML 文件） |
 | [`docs/`](docs/) | 产品与技术方案、Reactive 速查表、FAQ |
 | [`starter/`](starter/) | ETHPanda × Reactive Builder Camp 的「事件 → react() → 回调」最小模板 |
 
-## ⚠️ 局限（诚实说明）
+## 局限（诚实说明）
 
 - MockPool 是测试网模拟，只保留“流动性先到先得”这一特性，没有清算和坏账；路线图是换成 Aave / Morpho 的真实市场。
 - 抢流动性实验里对手延迟 T 是人为设定的，只证明相对时间窗口，不代表真实市场胜率。
@@ -152,7 +152,7 @@ bash bin/status.sh        # 查看队列、池子、Reactive 预算
 - 攻击者可以在 Base 上用便宜的 gas 刷事件消耗 lREACT（非对称成本），目前靠门槛、回调预算和熔断缓解。
 - “旧版 7 秒出块”一行是推算（实测延迟 + 2 × 6 秒），不是实测。
 
-## 🙏 致谢
+## 致谢
 
 [Reactive Network](https://reactive.network) · [ETHPanda Reactive Builder Camp](https://web3career.build/zh/programs/reactive-builder-camp) · [Reactive Omni Buildathon（DoraHacks）](https://dorahacks.io/hackathon/reactive-omni-buildathon/detail)
 
