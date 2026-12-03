@@ -141,7 +141,7 @@ bash bin/status.sh        # 查看队列、池子、Reactive 预算
 | [`queue-vault/`](queue-vault/) | 主项目：`src/` 合约、`test/` 测试、`bin/` 部署运维脚本、`bench/` 实验（TypeScript + viem） |
 | [`queue-vault/web/`](queue-vault/web/) | 实时看板（Vite + React + viem），git submodule → [debugzhao/queuevault-scan](https://github.com/debugzhao/queuevault-scan) |
 | [`ppt/`](ppt/) | 路演 PPT（单 HTML 文件） |
-| [`docs/`](docs/) | 产品与技术方案、Reactive 速查表、FAQ |
+| [`docs/`](docs/) | 产品与技术方案、Reactive 速查表 |
 | [`starter/`](starter/) | ETHPanda × Reactive Builder Camp 的「事件 → react() → 回调」最小模板 |
 
 ## 局限（诚实说明）

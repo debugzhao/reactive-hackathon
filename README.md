@@ -141,7 +141,7 @@ No testnet funds? `bash bin/devnet.sh` spins up anvil plus a simulated relay in 
 | [`queue-vault/`](queue-vault/) | Main project: `src/` contracts, `test/` tests, `bin/` deploy & ops scripts, `bench/` experiments (TypeScript + viem) |
 | [`queue-vault/web/`](queue-vault/web/) | Live dashboard (Vite + React + viem), git submodule → [debugzhao/queuevault-scan](https://github.com/debugzhao/queuevault-scan) |
 | [`ppt/`](ppt/) | Pitch deck (single HTML file) |
-| [`docs/`](docs/) | Product & technical design, Reactive cheatsheet, FAQ |
+| [`docs/`](docs/) | Product & technical design, Reactive cheatsheet |
 | [`starter/`](starter/) | Minimal "event → react() → callback" template from the ETHPanda × Reactive Builder Camp |
 
 ## Limitations
